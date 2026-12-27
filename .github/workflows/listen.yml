@@ -47,6 +47,8 @@ jobs:
           path: fertig
           # Atlas beginnt mit .well-known/aether.json.
           include-hidden-files: true
+      # Gleich nach dem Hochladen findet der nächste Schritt das Paket manchmal noch nicht: https://github.com/actions/deploy-pages/issues/451
+      - run: sleep 15
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       # Auf "Erfolg" allein ist kein Verlass. Bis zu zehn Minuten darf die Seite den alten Stand noch zwischengespeichert haben.
       - name: Vergleichen, ob die Seite das wirklich zeigt
