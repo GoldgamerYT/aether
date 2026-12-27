@@ -13,8 +13,9 @@ Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt od
 
 **[Download Atlas for Windows](https://goldgameryt.github.io/aether)**
 
-Atlas is a free launcher for Minecraft: Java Edition. It sets up the game with the right Java and your mods, and keeps itself and the client
-Kairos up to date. You need an account that owns Minecraft: Java Edition. Atlas sends no usage data.
+Aether Atlas, or Atlas for short, is a free launcher for Minecraft: Java Edition. It sets up the game with the right Java and your mods, and
+keeps itself and the client Kairos up to date. You need an account that owns Minecraft: Java Edition. How the sign-in works and what happens
+with your data: [About Aether Atlas](https://goldgameryt.github.io/aether/about).
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 

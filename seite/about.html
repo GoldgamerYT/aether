@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Aether Atlas</title>
+<meta name="description" content="What Aether Atlas is, how the sign-in works, and what happens with your data.">
+<meta property="og:title" content="About Aether Atlas">
+<meta property="og:description" content="What it is, how the sign-in works, and what happens with your data.">
+<meta property="og:image" content="https://goldgameryt.github.io/aether/bilder/vorschau.jpg">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="zeichen.svg">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Jost; src: url(jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --night: #04060b; --ink: #f6f2ec; --ink-2: rgb(246 242 236 / .9); --gold: #ffc48a; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { padding: clamp(1.5rem, 5vw, 5rem); color: var(--ink-2); font: 400 1.125rem/1.6 Jost, Futura, 'Century Gothic', sans-serif; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 6 11 / .94) 48rem, rgb(4 6 11 / .62)), url(bilder/night.webp) 62% 50% / cover no-repeat; }
+main { max-width: 42rem; display: grid; gap: 2.4rem; }
+h1 { color: var(--ink); font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 300; line-height: 1.1; letter-spacing: .03em; text-transform: uppercase; }
+h2 { margin-bottom: .5rem; color: var(--gold); font-size: 1.1875rem; font-weight: 500; letter-spacing: .02em; }
+p + p, p + ul { margin-top: .7rem; }
+a { color: var(--ink); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+code { font: 400 .92em ui-monospace, Consolas, monospace; }
+footer { color: var(--ink); font-weight: 500; }
+@media (max-width: 1100px) { body::before { background: linear-gradient(rgb(4 6 11 / .9), rgb(4 6 11 / .9)), url(bilder/night.webp) 62% 50% / cover no-repeat; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>About Aether Atlas</h1>
+  <section>
+    <h2>What it is</h2>
+    <p>Aether Atlas, or Atlas for short, is a free launcher for Minecraft: Java Edition on Windows. It keeps separate instances, each with its own version, mods and worlds, installs the right Java and starts the game. It has no ads and sells nothing.</p>
+  </section>
+  <section>
+    <h2>Signing in</h2>
+    <p>Players sign in with their own Microsoft account. The page of Microsoft opens in the normal browser (OAuth 2.0 with PKCE), or the player enters a code there. Atlas never sees the password. It asks for <code>XboxLive.signin</code> and <code>offline_access</code> and nothing else.</p>
+  </section>
+  <section>
+    <h2>Only for people who own the game</h2>
+    <p>After the sign-in Atlas asks the Minecraft services about the account. An account that does not own Minecraft: Java Edition is turned away, so nobody can play through Atlas without owning the game. An extra offline name works only while an account that owns the game is signed in.</p>
+    <p>Atlas does not bypass or switch off any check of sign-in, ownership or licence, and no safety feature of the game or its servers.</p>
+  </section>
+  <section>
+    <h2>Until Mojang approves it</h2>
+    <p>Atlas uses only its own application ID, never the one of another launcher. As long as Mojang has not approved it, Atlas signs nobody in. It prepares the instance and opens the official Minecraft Launcher, which signs the player in and starts the game.</p>
+  </section>
+  <section>
+    <h2>Game files and mods</h2>
+    <p>Atlas contains no game files and passes none on. Minecraft comes straight from the servers of Mojang, mod loaders come from their own projects, and mods from Modrinth, CurseForge and GitHub. Kairos is our own client mod for Fabric. Nobody has to use it.</p>
+  </section>
+  <section>
+    <h2>Privacy</h2>
+    <p>The sign-in is stored encrypted on the player's own computer, and its key lies in the credential store of Windows. It goes to Microsoft and Mojang and to nobody else, not even to us. Atlas sends no usage data. For updates it asks this page and GitHub.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p>Questions, problems, or something to report: <a href="https://github.com/GoldgamerYT/aether/issues">open an issue on GitHub</a>. Atlas itself is <a href="./">here</a>, and <a href="lizenzen.txt">this list</a> names the open source software inside it.</p>
+  </section>
+  <footer>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</footer>
+</main>
+</body>
+</html>
