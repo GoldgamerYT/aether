@@ -5,8 +5,9 @@
 Atlas ist ein Launcher für Minecraft: Java Edition. Er richtet das Spiel mit dem passenden Java und deinen Mods ein und hält sich und den
 Client Kairos selbst aktuell.
 
-Hier liegen nur die fertigen Fassungen. Was an freien Bausteinen darin steckt, steht in [lizenzen.txt](seite/lizenzen.txt). Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen
-verbunden.
+Hier liegen nur die fertigen Fassungen. Was an freien Bausteinen darin steckt, steht in [lizenzen.txt](seite/lizenzen.txt).
+
+Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.
 
 ## Eine neue Fassung hochladen
 

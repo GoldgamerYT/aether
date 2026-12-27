@@ -1,7 +1,7 @@
 name: Nachsehen
 
 # Tauscht jemand nur eine Datei in einem Release aus, meldet GitHub das nicht. Darum entstehen die Listen auch von Zeit zu Zeit neu.
-# Eigener Ablauf mit Absicht: GitHub schaltet Zeitpläne ab, wenn 60 Tage nichts geschieht, und dann soll "Listen erneuern" weiterlaufen.
+# Eigene Datei mit Absicht: GitHub schaltet Zeitpläne ab, wenn 60 Tage nichts geschieht, und dann soll alles andere weiterlaufen.
 on:
   schedule:
     - cron: '23 */6 * * *'

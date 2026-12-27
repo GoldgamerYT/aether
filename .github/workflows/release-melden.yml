@@ -1,0 +1,22 @@
+name: Release melden
+
+# Stösst "Listen erneuern" an, sobald sich an einem Release etwas ändert. Mehr darf hier nie stehen: Ändert sich ein altes Release, nimmt GitHub
+# diese Datei in der Fassung von damals.
+#
+# Ein Release mit Haken bei "Set as a pre-release" bekommt nur, wer in Atlas "Beta-Versionen" eingeschaltet hat.
+on:
+  release:
+    types: [published, released, edited, unpublished, deleted]
+
+permissions:
+  actions: write
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run listen.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

@@ -1,13 +1,11 @@
 name: Listen erneuern
 
-# Atlas fragt auf jedem Computer die Listen auf https://<besitzer>.github.io/<repo>. Sie entstehen neu, sobald sich an einem Release etwas
-# ändert. Ein Release mit Haken bei "Set as a pre-release" bekommt nur, wer in Atlas "Beta-Versionen" eingeschaltet hat.
+# Atlas fragt auf jedem Computer die Listen auf https://<besitzer>.github.io/<repo>. Dieser Ablauf baut sie aus den Releases, unterschreibt sie
+# und stellt sie auf die Seite. Von Hand: Actions, Listen erneuern, Run workflow.
 #
-# Ändert sich ein altes Release, nimmt GitHub diesen Ablauf in der Fassung von damals, aber immer das neueste Werkzeug. Der Aufruf von
-# atlasctl muss darum gleich bleiben.
+# Hier darf nie "on: release" stehen. Was ein Release selbst auf die Seite stellt, verwirft GitHub still und meldet trotzdem Erfolg:
+# https://github.com/actions/deploy-pages/issues/383. Darum stösst "Release melden" diesen Ablauf nur an.
 on:
-  release:
-    types: [published, released, edited, unpublished, deleted]
   push:
     branches: [main]
   workflow_dispatch:
@@ -23,16 +21,15 @@ concurrency:
 jobs:
   listen:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.seite.outputs.page_url }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
       - name: Listen bauen und unterschreiben
-        shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SCHLUESSEL: ${{ secrets.AETHER_PUBLISHER_KEY }}
@@ -41,12 +38,27 @@ jobs:
           key="$RUNNER_TEMP/herausgeber.key"
           trap 'rm -f "$key"' EXIT
           printf '%s' "$SCHLUESSEL" > "$key"
+          page="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          echo "SEITE=$page" >> "$GITHUB_ENV"
           cp -r seite fertig
-          werkzeug/atlasctl.exe publish github fertig --repo "$GITHUB_REPOSITORY" --url "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}" --key "$key"
+          werkzeug/atlasctl.exe publish github fertig --repo "$GITHUB_REPOSITORY" --url "$page" --key "$key"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: fertig
           # Atlas beginnt mit .well-known/aether.json.
           include-hidden-files: true
-      - id: seite
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Auf "Erfolg" allein ist kein Verlass. Bis zu zehn Minuten darf die Seite den alten Stand noch zwischengespeichert haben.
+      - name: Vergleichen, ob die Seite das wirklich zeigt
+        run: |
+          cd fertig
+          for _ in $(seq 130); do
+            old=""
+            for file in $(find .well-known atlas v1 -type f 2> /dev/null); do
+              curl -fs "$SEITE/$file" | cmp -s - "$file" || old="$old $file"
+            done
+            [ -n "$old" ] || { echo "Alles steht auf der Seite."; exit 0; }
+            sleep 5
+          done
+          echo "::error::GitHub meldet Erfolg, zeigt aber noch einen alten Stand:$old"
+          exit 1
