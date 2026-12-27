@@ -1,0 +1,52 @@
+name: Listen erneuern
+
+# Atlas fragt auf jedem Computer die Listen auf https://<besitzer>.github.io/<repo>. Sie entstehen neu, sobald sich an einem Release etwas
+# ändert. Ein Release mit Haken bei "Set as a pre-release" bekommt nur, wer in Atlas "Beta-Versionen" eingeschaltet hat.
+#
+# Ändert sich ein altes Release, nimmt GitHub diesen Ablauf in der Fassung von damals, aber immer das neueste Werkzeug. Der Aufruf von
+# atlasctl muss darum gleich bleiben.
+on:
+  release:
+    types: [published, released, edited, unpublished, deleted]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: listen
+
+jobs:
+  listen:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Listen bauen und unterschreiben
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SCHLUESSEL: ${{ secrets.AETHER_PUBLISHER_KEY }}
+        run: |
+          [ -n "$SCHLUESSEL" ] || { echo "::error::Das Geheimnis AETHER_PUBLISHER_KEY fehlt."; exit 1; }
+          key="$RUNNER_TEMP/herausgeber.key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$SCHLUESSEL" > "$key"
+          cp -r seite fertig
+          werkzeug/atlasctl.exe publish github fertig --repo "$GITHUB_REPOSITORY" --url "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}" --key "$key"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: fertig
+          # Atlas beginnt mit .well-known/aether.json.
+          include-hidden-files: true
+      - id: seite
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

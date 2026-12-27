@@ -1,0 +1,21 @@
+name: Nachsehen
+
+# Tauscht jemand nur eine Datei in einem Release aus, meldet GitHub das nicht. Darum entstehen die Listen auch von Zeit zu Zeit neu.
+# Eigener Ablauf mit Absicht: GitHub schaltet Zeitpläne ab, wenn 60 Tage nichts geschieht, und dann soll "Listen erneuern" weiterlaufen.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  nachsehen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run listen.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

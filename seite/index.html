@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas laden</title>
+<meta name="description" content="Ein Launcher für Minecraft: Java Edition, mit Kairos. Er hält sich selbst aktuell.">
+<meta property="og:title" content="Atlas trägt deine Welten.">
+<meta property="og:description" content="Ein Launcher für Minecraft: Java Edition, mit Kairos. Er hält sich selbst aktuell.">
+<meta property="og:image" content="https://goldgameryt.github.io/aether/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="zeichen.svg">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Jost; src: url(jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --night: #04060b; --ink: #f6f2ec; --ink-2: rgb(246 242 236 / .88); --ink-3: rgb(246 242 236 / .72); --gold: #ffc48a; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: clamp(1.5rem, 5vw, 5rem); padding-bottom: 1.5rem; gap: 2.5rem; color: var(--ink); font: 400 1.0625rem/1.5 Jost, Futura, 'Century Gothic', sans-serif; -webkit-font-smoothing: antialiased; }
+.earth { position: fixed; inset: 0; z-index: -1; background: var(--earth, url(bilder/night.webp)) 62% 50% / cover no-repeat; animation: dawn 1.4s ease-out both; }
+.earth::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(4 6 11 / .86) 5rem, transparent 13rem), linear-gradient(90deg, rgb(4 6 11 / .82), rgb(4 6 11 / .5) 38%, transparent 62%); }
+@keyframes dawn { from { opacity: 0; } }
+main { max-width: 34rem; align-self: center; }
+.name { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(2rem, 7vh, 4.5rem); }
+.name svg { overflow: visible; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 300; line-height: 1.08; letter-spacing: .03em; text-transform: uppercase; text-wrap: balance; }
+.lead { text-wrap: pretty; margin: 1.1rem 0 2rem; max-width: 30rem; color: var(--ink-2); font-size: 1.1875rem; }
+.load { display: inline-flex; align-items: center; min-height: 60px; padding: 0 2rem; border: 2px solid rgb(255 196 138 / .92); border-radius: 16px; background: radial-gradient(120% 130% at 50% 150%, rgb(255 196 138 / .62), transparent 78%), rgb(50 42 38 / .7); box-shadow: 0 0 18px rgb(255 196 138 / .28); color: #fff; font-size: 1.125rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: box-shadow .2s, background-color .2s; }
+.load:hover { background-color: rgb(92 72 56 / .8); box-shadow: 0 0 28px rgb(255 196 138 / .5); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.facts { margin-top: .9rem; min-height: 1.6em; color: var(--ink-3); font-size: 1rem; }
+ol { margin: clamp(1.8rem, 5vh, 3rem) 0 0; padding: 0; list-style: none; display: grid; gap: .8rem; max-width: 31rem; counter-reset: step; }
+li { display: grid; grid-template-columns: 2.2rem 1fr; color: var(--ink-2); }
+li::before { counter-increment: step; content: counter(step); color: var(--gold); font-size: 1.1875rem; line-height: 1.35; }
+b { color: var(--ink); font-weight: 500; }
+footer a { color: inherit; }
+footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
+@media (max-width: 1100px) {
+  .earth::after { background: rgb(4 6 11 / .74); }
+}
+@media (max-width: 760px) {
+  .earth { background-position: 72% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .earth { animation: none; } .load { transition: none; } }
+</style>
+</head>
+<body>
+<div class="earth" aria-hidden="true"></div>
+<main>
+  <div class="name" role="img" aria-label="Atlas">
+    <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 5V1.5A18.5 18.5 0 0 0 24 38.5V35" transform="rotate(23.4 24 20)" stroke-width="2.4"/>
+      <path d="M17.2 38.5L16 46M9.5 46H27" stroke-width="2.4"/>
+      <g transform="rotate(-35 24 20)">
+        <circle cx="24" cy="20" r="13" stroke-width="1.6" stroke-opacity=".55"/>
+        <path d="M24 7A13 13 0 0 1 24 33A18.8 18.8 0 0 0 24 7Z" fill="#ffc48a" stroke="#ffc48a" stroke-width="1.4"/>
+      </g>
+    </svg>
+    <svg height="28" viewBox="0 -7 961 214" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M0 195L74 5L148 195" transform="translate(12 0)"/>
+      <path d="M0 5H126M63 5V195" transform="translate(238 0)"/>
+      <path d="M0 5V195H96" transform="translate(442 0)"/>
+      <path d="M0 195L74 5L148 195" transform="translate(616 0)"/>
+      <path d="M100 40C93 18 75 5 52 5C25 5 6 22 6 48C6 78 30 88 55 98C83 109 107 120 107 148C107 177 85 195 55 195C28 195 8 180 0 157" transform="translate(842 0)"/>
+    </svg>
+  </div>
+  <h1>Atlas trägt deine Welten.</h1>
+  <p class="lead">Ein Launcher für Minecraft: Java Edition. Er richtet Kairos, das passende Java und deine Mods ein und hält sich und Kairos selbst aktuell.</p>
+  <a class="load" id="load" href="https://github.com/GoldgamerYT/aether/releases">Für Windows laden</a>
+  <p class="facts" id="facts"></p>
+  <ol>
+    <li>Öffne die geladene Datei.</li>
+    <li><span>Windows kennt Atlas noch nicht und warnt davor. Klick auf <b>Weitere Informationen</b>, dann auf <b>Trotzdem ausführen</b>.</span></li>
+    <li><span>Wähl in Atlas <b>Kairos</b> und drück auf <b>Spielen</b>. Atlas öffnet dafür den Minecraft Launcher. Melde dich dort mit dem Konto an, das Minecraft: Java Edition besitzt, und klick auf Spielen.</span></li>
+  </ol>
+</main>
+<footer>Atlas sendet keine Nutzungsdaten. Entfernen kannst du es in den Windows-Einstellungen unter Apps, deine Welten bleiben dabei erhalten. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Bilder der Erde: NASA Earth Observatory und NASA GIBS/ESDIS. Die NASA ist mit Atlas nicht verbunden. <a href="lizenzen.txt">Was in Atlas steckt</a></footer>
+<script>
+  // Dieselbe Erde wie im Launcher: im Licht der Uhrzeit.
+  const hour = new Date().getHours() + new Date().getMinutes() / 60;
+  document.documentElement.style.setProperty('--earth', `url(bilder/${hour < 5.5 || hour >= 20 ? 'night' : hour < 9.5 ? 'morning' : hour < 16 ? 'noon' : 'evening'}.webp)`);
+  // Der Link führt immer zur neuesten Fassung. Dieselbe Liste fragt auch Atlas selbst.
+  const words = document.getElementById('facts');
+  fetch('atlas/stable.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((u) => {
+      document.getElementById('load').href = u.platforms['windows-x86_64'].url;
+      words.textContent = `Version ${u.version} für Windows 10 und 11`;
+    })
+    .catch(() => (words.textContent = 'Für Windows 10 und 11'));
+</script>
+</body>
+</html>
