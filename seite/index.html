@@ -65,18 +65,25 @@ footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
       <path d="M100 40C93 18 75 5 52 5C25 5 6 22 6 48C6 78 30 88 55 98C83 109 107 120 107 148C107 177 85 195 55 195C28 195 8 180 0 157" transform="translate(842 0)"/>
     </svg>
   </div>
-  <h1>Atlas trägt deine Welten.</h1>
-  <p class="lead">Ein Launcher für Minecraft: Java Edition. Er richtet Kairos, das passende Java und deine Mods ein und hält sich und Kairos selbst aktuell.</p>
-  <a class="load" id="load" href="https://github.com/GoldgamerYT/aether/releases">Für Windows laden</a>
+  <h1 data-en="Atlas carries your worlds.">Atlas trägt deine Welten.</h1>
+  <p class="lead" data-en="A free launcher for Minecraft: Java Edition. It sets up Kairos, the right Java and your mods, and keeps itself and Kairos up to date.">Ein Launcher für Minecraft: Java Edition. Er richtet Kairos, das passende Java und deine Mods ein und hält sich und Kairos selbst aktuell.</p>
+  <a class="load" id="load" href="https://github.com/GoldgamerYT/aether/releases" data-en="Download for Windows">Für Windows laden</a>
   <p class="facts" id="facts"></p>
   <ol>
-    <li>Öffne die geladene Datei.</li>
-    <li><span>Windows kennt Atlas noch nicht und warnt davor. Klick auf <b>Weitere Informationen</b>, dann auf <b>Trotzdem ausführen</b>.</span></li>
-    <li><span>Wähl in Atlas <b>Kairos</b> und drück auf <b>Spielen</b>. Atlas öffnet dafür den Minecraft Launcher. Melde dich dort mit dem Konto an, das Minecraft: Java Edition besitzt, und klick auf Spielen.</span></li>
+    <li data-en="Open the file you downloaded.">Öffne die geladene Datei.</li>
+    <li><span data-en="Windows does not know Atlas yet and warns you. Click <b>More info</b>, then <b>Run anyway</b>.">Windows kennt Atlas noch nicht und warnt davor. Klick auf <b>Weitere Informationen</b>, dann auf <b>Trotzdem ausführen</b>.</span></li>
+    <li><span data-en="Choose <b>Kairos</b> in Atlas and press <b>Play</b>. Atlas opens the Minecraft Launcher for that. Sign in there with the account that owns Minecraft: Java Edition, and press Play.">Wähl in Atlas <b>Kairos</b> und drück auf <b>Spielen</b>. Atlas öffnet dafür den Minecraft Launcher. Melde dich dort mit dem Konto an, das Minecraft: Java Edition besitzt, und klick auf Spielen.</span></li>
   </ol>
 </main>
-<footer>Atlas sendet keine Nutzungsdaten. Entfernen kannst du es in den Windows-Einstellungen unter Apps, deine Welten bleiben dabei erhalten. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Bilder der Erde: NASA Earth Observatory und NASA GIBS/ESDIS. Die NASA ist mit Atlas nicht verbunden. <a href="lizenzen.txt">Was in Atlas steckt</a></footer>
+<footer data-en="Atlas sends no usage data. You can remove it in the Windows settings under Apps, your worlds stay. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Images of the Earth: NASA Earth Observatory and NASA GIBS/ESDIS. NASA is not associated with Atlas. <a href='lizenzen.txt'>What is inside Atlas</a>">Atlas sendet keine Nutzungsdaten. Entfernen kannst du es in den Windows-Einstellungen unter Apps, deine Welten bleiben dabei erhalten. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Bilder der Erde: NASA Earth Observatory und NASA GIBS/ESDIS. Die NASA ist mit Atlas nicht verbunden. <a href="lizenzen.txt">Was in Atlas steckt</a></footer>
 <script>
+  // Wer kein Deutsch eingestellt hat, liest Englisch.
+  const german = navigator.languages.some((l) => l.toLowerCase().startsWith('de'));
+  if (!german) {
+    document.documentElement.lang = 'en';
+    document.title = 'Get Atlas';
+    for (const text of document.querySelectorAll('[data-en]')) text.innerHTML = text.dataset.en;
+  }
   // Dieselbe Erde wie im Launcher: im Licht der Uhrzeit.
   const hour = new Date().getHours() + new Date().getMinutes() / 60;
   document.documentElement.style.setProperty('--earth', `url(bilder/${hour < 5.5 || hour >= 20 ? 'night' : hour < 9.5 ? 'morning' : hour < 16 ? 'noon' : 'evening'}.webp)`);
@@ -86,9 +93,9 @@ footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((u) => {
       document.getElementById('load').href = u.platforms['windows-x86_64'].url;
-      words.textContent = `Version ${u.version} für Windows 10 und 11`;
+      words.textContent = `Version ${u.version} ${german ? 'für Windows 10 und 11' : 'for Windows 10 and 11'}`;
     })
-    .catch(() => (words.textContent = 'Für Windows 10 und 11'));
+    .catch(() => (words.textContent = german ? 'Für Windows 10 und 11' : 'For Windows 10 and 11'));
 </script>
 </body>
 </html>

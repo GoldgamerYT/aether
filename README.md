@@ -9,6 +9,15 @@ Hier liegen nur die fertigen Fassungen. Was an freien Bausteinen darin steckt, s
 
 Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.
 
+## In English
+
+**[Download Atlas for Windows](https://goldgameryt.github.io/aether)**
+
+Atlas is a free launcher for Minecraft: Java Edition. It sets up the game with the right Java and your mods, and keeps itself and the client
+Kairos up to date. You need an account that owns Minecraft: Java Edition. Atlas sends no usage data.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
 ## Eine neue Fassung hochladen
 
 1. Rechts auf **Releases**, dann **Draft a new release**.
