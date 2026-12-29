@@ -34,6 +34,9 @@ ol { margin: clamp(1.8rem, 5vh, 3rem) 0 0; padding: 0; list-style: none; display
 li { display: grid; grid-template-columns: 2.2rem 1fr; color: var(--ink-2); }
 li::before { counter-increment: step; content: counter(step); color: var(--gold); font-size: 1.1875rem; line-height: 1.35; }
 b { color: var(--ink); font-weight: 500; }
+.friend { margin-bottom: 2rem; padding: 1.1rem 1.3rem 1.2rem; max-width: 31rem; border: 1px solid rgb(255 196 138 / .45); border-radius: 16px; background: rgb(20 18 20 / .72); color: var(--ink-2); }
+.friend b { color: var(--gold); }
+.friend a { display: inline-block; margin-top: .7rem; color: var(--ink); text-underline-offset: .25em; text-decoration-color: var(--gold); }
 footer a { color: inherit; }
 footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
 @media (max-width: 1100px) {
@@ -65,6 +68,10 @@ footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
       <path d="M100 40C93 18 75 5 52 5C25 5 6 22 6 48C6 78 30 88 55 98C83 109 107 120 107 148C107 177 85 195 55 195C28 195 8 180 0 157" transform="translate(842 0)"/>
     </svg>
   </div>
+  <section class="friend" id="friend" hidden>
+    <p><b id="who"></b> <span data-en="wants to be your friend in Kairos. Get Atlas below, start Kairos once, and then come back here.">möchte in Kairos mit dir befreundet sein. Lade unten Atlas, starte einmal Kairos und komm dann hierher zurück.</span></p>
+    <a id="accept" data-en="I have Kairos, accept the invitation">Ich habe Kairos, Einladung annehmen</a>
+  </section>
   <h1 data-en="Atlas carries your worlds.">Atlas trägt deine Welten.</h1>
   <p class="lead" data-en="A free launcher for Minecraft: Java Edition. It sets up Kairos, the right Java and your mods, and keeps itself and Kairos up to date.">Ein Launcher für Minecraft: Java Edition. Er richtet Kairos, das passende Java und deine Mods ein und hält sich und Kairos selbst aktuell.</p>
   <a class="load" id="load" href="https://github.com/GoldgamerYT/aether/releases" data-en="Download for Windows">Für Windows laden</a>
@@ -83,6 +90,23 @@ footer { max-width: 62rem; color: var(--ink-2); font-size: .875rem; }
     document.documentElement.lang = 'en';
     document.title = 'Get Atlas';
     for (const text of document.querySelectorAll('[data-en]')) text.innerHTML = text.dataset.en;
+  }
+  // Jemand hat einen Freundeslink geöffnet und Kairos noch nicht. Die Einladung wartet hier eine Woche, so lange gilt sie. Was in der Adresse
+  // hinter dem # steht, erfährt nur dieser Browser.
+  const asked = new URLSearchParams(location.hash.slice(1)), week = 7 * 24 * 60 * 60 * 1000;
+  let friend = { code: asked.get('freund'), who: asked.get('von'), until: Date.now() + week };
+  // Nur mit "?? ''": Ein fehlender Wert wäre für test() das Wort „undefined“, und das sieht aus wie ein Link.
+  const fine = (f) => /^[a-z0-9]{8,32}$/.test(f?.code ?? '') && /^\w{1,16}$/.test(f?.who ?? '') && f.until > Date.now();
+  try {
+    if (fine(friend)) localStorage.setItem('friend', JSON.stringify(friend));
+    else friend = JSON.parse(localStorage.getItem('friend'));
+  } catch {
+    // Ohne Gedächtnis gilt nur, was in der Adresse steht.
+  }
+  if (fine(friend)) {
+    document.getElementById('who').textContent = friend.who;
+    document.getElementById('accept').href = `kairos://friend/${friend.code}`;
+    document.getElementById('friend').hidden = false;
   }
   // Dieselbe Erde wie im Launcher: im Licht der Uhrzeit.
   const hour = new Date().getHours() + new Date().getMinutes() / 60;
